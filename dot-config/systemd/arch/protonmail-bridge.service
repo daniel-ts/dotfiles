@@ -1,0 +1,10 @@
+[Unit]
+Description=protonmail bridge
+PartOf=default.target
+
+[Service]
+Type=simple
+ExecStart=protonmail-bridge-core --noninteractive
+
+[Install]
+WantedBy=default.target
