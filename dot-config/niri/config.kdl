@@ -627,7 +627,7 @@ binds {
 
     Super+M { spawn "firefox" "--new-window"; }
     Super+Shift+M { spawn "firefox" "-P"; }
-    Super+G { spawn "firefox" "-P" "default-dan" "--new-window" "https://grok.com"; }
+    Super+G { spawn "grok-bot"; }
     Super+N { spawn-sh "emacsclient --create-frame --eval '(ibuffer)'"; }
     Super+Z { spawn "nautilus"; }
     Super+Numbersign { spawn "keepassxc"; }
