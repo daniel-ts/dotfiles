@@ -7,6 +7,9 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 alias ls='ls --color --human-readable --indicator-style=slash --file-type --group-directories-first'
 
+alias ..="cd ../.."
+alias ...="cd ../../.."
+alias ....="cd ../../../.."
 alias ansdoc='ansible-doc'
 alias ap='ansible-playbook'
 alias caddy-fs='caddy file-server --access-log --browse --listen 0.0.0.0:9000 --root $PWD'
