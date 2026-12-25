@@ -1,4 +1,4 @@
-# echo "sourcing $ZDOTDIR/.zshrc"
+[ -n "${PROFILE_DEBUG}" ] && echo "running $ZDOTDIR/.zshrc"
 
 # For Emacs tramp to work:
 [[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
@@ -18,6 +18,17 @@ autoload -U compinit; compinit
 _comp_options+=(globdots)
 
 # global customizations
+if [ -n "${PROFILE_DEBUG}" ]; then
+    echo "sourcing:"
+    echo "\t $ZDOTDIR/completions.zsh"
+    echo "\t $ZDOTDIR/prompt.zsh"
+    echo "\t $ZDOTDIR/keybindings.zsh"
+    echo "\t $HOME/.bash_aliases"
+    echo "\t $HOME/.bash_functions"
+    echo "\t $ZDOTDIR/aliases.zsh"
+    echo "\t $ZDOTDIR/functions.zsh"
+fi
+
 [ -f "$ZDOTDIR/completions.zsh" ] && source "$ZDOTDIR/completions.zsh"
 [ -f "$ZDOTDIR/prompt.zsh" ] && source "$ZDOTDIR/prompt.zsh"
 [ -f "$ZDOTDIR/keybindings.zsh" ] && source "$ZDOTDIR/keybindings.zsh"
@@ -27,10 +38,22 @@ _comp_options+=(globdots)
 [ -f "$ZDOTDIR/functions.zsh" ] && source "$ZDOTDIR/functions.zsh"
 
 # system dependet
+if [ -n "${PROFILE_DEBUG}" ]; then
+    echo "sourcing:"
+    echo "\t /usr/share/fzf/completion.zsh"
+    echo "\t /usr/share/fzf/key-bindings.zsh"
+fi
+
 [ -f "/usr/share/fzf/completion.zsh" ] && source "/usr/share/fzf/completion.zsh"
 [ -f "/usr/share/fzf/key-bindings.zsh" ] && source "/usr/share/fzf/key-bindings.zsh"
 
 # local customizations: overwriting global
+if [ -n "${PROFILE_DEBUG}" ]; then
+    echo "sourcing:"
+    echo "\t $HOME/.aliases"
+    echo "\t $HOME/.functions"
+fi
+
 [ -f "$HOME/.aliases" ] && source "$HOME/.aliases"
 [ -f "$HOME/.functions" ] && source "$HOME/.functions"
 
@@ -79,3 +102,5 @@ export GPG_TTY=$(tty)
 
 setopt PROMPT_SUBST
 PROMPT=$PROMPT'%{$(vterm_prompt_end)%}'
+
+eval "$(atuin init zsh)"

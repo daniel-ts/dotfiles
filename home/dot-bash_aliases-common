@@ -1,5 +1,6 @@
 # -*- mode: shell-script -*-
 # my aliases
+[ -n "${PROFILE_DEBUG}" ] && echo "running dot-bash_aliases-common "
 
 alias anspl='ansible-playbook'
 alias grep='grep --color=auto'

@@ -1,3 +1,5 @@
+[ -n "${PROFILE_DEBUG}" ] && echo "running $ZDOTDIR/functions.zsh"
+
 # emacs libvterm
 function vterm_printf() {
     if [ -n "$TMUX" ]; then

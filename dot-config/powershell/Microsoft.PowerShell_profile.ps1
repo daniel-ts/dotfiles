@@ -98,3 +98,5 @@ function prompt {
 if (Test-Path -Type Leaf -Path "$env:HOME/.profile.local.ps1") {
     . "$env:HOME/.profile.local.ps1"
 }
+
+atuin init powershell | Out-String | Invoke-Expression

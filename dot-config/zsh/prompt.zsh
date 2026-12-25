@@ -1,3 +1,5 @@
+[ -n "${PROFILE_DEBUG}" ] && echo "running $ZDOTDIR/prompt.zsh"
+
 autoload -U colors && colors
 
 git_prompt_status() {

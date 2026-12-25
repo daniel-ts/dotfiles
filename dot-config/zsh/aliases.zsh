@@ -1,3 +1,5 @@
+[ -n "${PROFILE_DEBUG}" ] && echo "running $ZDOTDIR/aliases.zsh"
+
 alias cfgadm="/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME"
 alias clip='xargs echo -n | wl-copy'
 alias dired='emacsclient -t -e "(dired  \"./\")"'

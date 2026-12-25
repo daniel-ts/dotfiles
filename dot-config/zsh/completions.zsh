@@ -1,3 +1,5 @@
+[ -n "${PROFILE_DEBUG}" ] && echo "running $ZDOTDIR/completions.zsh"
+
 # +---------+
 # | General |
 # +---------+

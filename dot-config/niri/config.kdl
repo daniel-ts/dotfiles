@@ -76,12 +76,20 @@ cursor {
     xcursor-size 32
 }
 
-output "Lenovo Group Limited LEN L27q-30 U1630RRN" {
-    focus-at-startup
-}
-
 output "eDP-1" {
     focus-at-startup
+    position x=0 y=0
+}
+
+
+output "Lenovo Group Limited LEN L27q-30 U1630RRN" {
+    focus-at-startup
+    position x=1920 y=0
+}
+
+output "LG Electronics LG ULTRAWIDE 606NTKFLR477" {
+    focus-at-startup
+    position x=1920 y=0
 }
 
 
@@ -261,6 +269,7 @@ spawn-at-startup "blueman-applet"
 spawn-sh-at-startup "dbus-update-activation-environment --systemd PATH DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_{CACHE,CONFIG,DATA,STATE}_HOME XDG_{DESKTOP,DOCUMENTS,DOWNLOAD,MUSIC,PICTURES,VIDEOS}_DIR"
 spawn-sh-at-startup "systemctl --user import-environment PATH WAYLAND_DISPLAY DISPLAY NIRI_SOCKET XDG_CURRENT_DESKTOP XDG_DATA_DIRS DBUS_SESSION_ADDRESS JAVA_HOME XDG_{CACHE,CONFIG,DATA,STATE}_HOME XDG_{DESKTOP,DOCUMENTS,DOWNLOAD,MUSIC,PICTURES,VIDEOS}_DIR"
 
+spawn-sh-at-startup "systemctl --user --wait start graphical-session.target"
 
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
