@@ -1,0 +1,48 @@
+# OpenRouter usage widget for the Noctalia bar.
+# Shows today's spend and the remaining account balance, with a details panel
+# on left click. The API key is read from libsecret via secret-tool.
+
+id = "dan/openrouter_usage"
+name = "OpenRouter Usage"
+version = "1.1.0"
+plugin_api = 24
+author = "dan"
+license = "MIT"
+icon = "currency-dollar"
+description = "Shows today's OpenRouter spend and the remaining credit balance in the bar; click for a detailed usage panel."
+tags = ["utility", "monitoring"]
+dependencies = ["libsecret"]
+
+[[setting]]
+key = "refresh_seconds"
+type = "int"
+label_key = "settings.refresh.label"
+description_key = "settings.refresh.description"
+default = 300
+min = 30
+max = 3600
+step = 30
+
+[[setting]]
+key = "secret_attributes"
+type = "string"
+label_key = "settings.secret_attributes.label"
+description_key = "settings.secret_attributes.description"
+default = "user=noctalia host=ortr-mgmt"
+
+[[widget]]
+id = "bar"
+entry = "widget.luau"
+
+[[panel]]
+id = "details"
+entry = "panel.luau"
+width = 340
+height = 470
+placement = "attached"
+position = "auto"
+open_near_click = true
+
+[[service]]
+id = "poller"
+entry = "service.luau"
